@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Caddie IA Offline — El Terrón</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#0b3d2e" />
+</head>
+
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">⛳</div>
+      <div>
+        <div class="title">Caddie IA Offline</div>
+        <div class="subtitle" id="courseName">—</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="btnExport">Exportar pack</button>
+      <label class="btn secondary file">
+        Importar pack
+        <input type="file" id="fileImport" accept="application/json" />
+      </label>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Perfil del jugador (demo)</h2>
+
+      <div class="grid">
+        <label>
+          Handicap
+          <input type="number" id="handicap" min="0" max="54" value="18">
+        </label>
+
+        <label>
+          Nivel
+          <select id="level">
+            <option value="principiante">Principiante</option>
+            <option value="intermedio" selected>Intermedio</option>
+            <option value="avanzado">Avanzado</option>
+          </select>
+        </label>
+
+        <label>
+          Driver total (mín) — yds
+          <input type="number" id="driverMin" min="150" max="400" value="250">
+        </label>
+
+        <label>
+          Driver total (máx) — yds
+          <input type="number" id="driverMax" min="150" max="450" value="300">
+        </label>
+      </div>
+
+      <div class="toggleRow">
+        <span>Modo</span>
+        <div class="seg">
+          <button class="segBtn active" id="modeCourse">En cancha</button>
+          <button class="segBtn" id="modeStudy">Estudio</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Hoyos</h2>
+        <div class="hint">Tocá un hoyo para ver estrategia</div>
+      </div>
+      <div id="holes" class="holes"></div>
+    </section>
+
+    <section class="card" id="detailCard" hidden>
+      <div class="row">
+        <h2 id="detailTitle">Hoyo</h2>
+        <div class="pill" id="detailMeta"></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="strategy">Estrategia</button>
+        <button class="tab" data-tab="notes">Datos del hoyo</button>
+      </div>
+
+      <div id="tabStrategy" class="tabPane"></div>
+      <div id="tabNotes" class="tabPane" hidden></div>
+    </section>
+
+    <footer class="foot">
+      <div class="small">
+        Offline / PWA demo · Sin servidor · 100% gratis
+      </div>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
